@@ -9,6 +9,47 @@ h1,h2,h3{line-height:1.4;letter-spacing:-.6px}h1{font-size:36px;margin:20px 0}.s
 @media(max-width:760px){.bar{height:68px}.brand{font-size:19px;gap:6px}.brand span{display:none}.tools #menu{display:grid}.tools{gap:7px}.tools button{width:34px;height:34px}nav{display:none}nav.open{display:flex;justify-content:space-around;position:absolute;z-index:4;top:68px;left:0;width:100%;background:var(--paper);padding:12px 5px;gap:0}nav a{padding:6px 8px;font-size:14px}.hero{border-radius:20px}.intro{height:402px;padding:26px 6%}.hero canvas{width:200%;height:225px;left:-82%;top:auto;mask-image:linear-gradient(transparent,#000 36%)}.dark .hero{background:#172747}.intro h1{font-size:33px}.intro p{font-size:15px}.cta{margin-top:16px;padding:8px 16px;font-size:14px}.split{display:flex;flex-direction:column;padding:24px 0}.split section{min-width:0}.split aside{margin-top:24px}.entry{padding:18px 0;gap:12px}.date{width:48px;padding:7px 0}.date strong{font-size:22px}.entry span{display:none}.brand svg{width:36px}h2{font-size:21px}h3{font-size:17px}h1{font-size:27px}.inner{padding-top:14px}.calendar{padding:18px}.grid{gap:5px}article p{font-size:16px}}
 .expanded{display:grid;grid-template-columns:1.18fr 1fr;gap:32px;align-items:start}.breakdown p{font-size:14px;color:var(--muted);margin:5px 0 16px}.habit{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:13px 17px;margin-bottom:10px}.habit:hover,.habit[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 6%,transparent);color:var(--ink)}.habit span{display:flex;align-items:center;justify-content:space-between;font-size:15px}.habit b:first-child:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--tone);border-radius:50%}.trail{gap:3px;margin:8px 0 3px}.trail i{flex:1;height:16px;border-radius:3px;background:var(--line)}.trail i.hit{background:var(--tone)}.habit small{font-size:12px}.daybox{padding:15px 0;border-top:1px solid var(--line);margin-top:14px}.daybox div{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.daybox span{font-size:13px;font-weight:600;border-radius:9px;padding:5px 9px;color:var(--ink);background:color-mix(in srgb,var(--tone,var(--muted)) 14%,var(--paper))}.heading button.reset{width:auto;font-size:14px;color:var(--blue)}.grid .selected{outline-offset:1px}.grid .level4.selected,.grid .level3.selected,.grid .level4:hover,.grid .level3:hover{color:white}.grid .level1.selected,.grid .level2.selected{color:#132952}@media(max-width:760px){.expanded{display:block}.breakdown{margin-top:24px}}
 .weekrow{display:grid;grid-template-columns:85px 1fr 32px;gap:12px;align-items:center;padding:16px 0;font-size:14px}.weekrow div{border-radius:8px;background:var(--soft);overflow:hidden}.weekrow i{display:block;height:12px;background:var(--blue);border-radius:8px}.weekrow b{text-align:right}
+
+/* Period controls and month-by-month heatmap */
+.periodbar,.yearnote,.minimonth>span:first-child{display:flex;align-items:center;justify-content:space-between}
+.periodbar{margin-bottom:22px}
+.periodbar h1{font-size:26px;letter-spacing:-.04em}
+.periods{display:flex;gap:3px;background:var(--soft);padding:4px;border-radius:14px;font-size:14px}
+.periods a{padding:6px 17px;border-radius:10px;color:var(--muted)}
+.periods [aria-current]{background:var(--paper);color:var(--blue);font-weight:650;box-shadow:0 1px 5px #12275c15}
+.annual{border:1px solid var(--line);border-radius:22px;padding:22px 28px}
+.annual h2{font-size:21px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.filters button{border:1px solid var(--line);padding:5px 12px;font-size:13px;border-radius:24px}
+.filters span{opacity:.78;font-variant-numeric:tabular-nums;margin-left:3px}
+.filters [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.annual .stats{justify-content:start;text-align:left;margin-bottom:12px}
+.annual .stats div{flex:1}
+.annual .stats div+div{border-left:1px solid var(--line);padding-left:5%}
+.yearnote small{font-size:13px;color:var(--muted)}
+.yearnote .legend{margin:0}
+.yeargrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px 18px;margin:8px -10px 10px}
+.minimonth{padding:10px;border:1px solid transparent;border-radius:12px;align-self:start}
+.minimonth:hover:not(:disabled),.minimonth:focus-visible{border-color:var(--blue)}
+.minimonth b{font-size:15px}
+.minimonth small{font-size:12px;color:var(--muted)}
+.minigrid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:11px;gap:3px;margin-top:7px}
+.minigrid i{border-radius:3px}
+.minigrid i[title]:hover{outline:1px solid var(--blue)}
+.pending{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.minimonth:disabled,.grid .pending{cursor:default}
+.grid .pending:hover{outline:none}
+@media(max-width:700px){
+ .yeargrid{grid-template-columns:repeat(3,1fr);gap:6px}
+ .annual{padding:16px}
+ .periodbar h1{font-size:22px}
+ .periodbar{margin:6px 0 16px}
+ .periods a{padding:5px 11px}
+ .yearnote{align-items:start;flex-direction:column;gap:6px}
+ .filters{gap:5px}.filters button{padding:5px 9px}
+ .annual .stats div+div{padding-left:3%}
+}
+@media(max-width:500px){.yeargrid{grid-template-columns:repeat(2,1fr)}.minigrid{gap:3px;grid-auto-rows:12px}}
 </style></head><body>
 <header><div class="wrap bar"><a class="brand" href="#home"><svg width="43" height="32" viewBox="0 0 48 34" fill="none"><circle cx="34" cy="8" r="5" fill="#ffb139"/><path d="M2 29 17 6l9 14 5-7 14 16H22l-5-8-5 8Z" fill="#295bdf"/><path d="m12 17 5-8 6 10-6-4-2 3" fill="var(--paper)"/></svg>李斌<span>生活手记</span></a><nav></nav><div class="tools"><button aria-label="搜索日记和文章" id="search"><svg><circle cx="10" cy="10" r="7.2"/><path d="m16 16 5 5"/></svg></button><button id="theme" aria-label="切换夜间模式"></button><button id="menu" aria-label="展开导航"><svg><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></div></header>
 <main></main><footer class="wrap">© 2026 李斌　 ·　生活手记 <a href="#home">回到首页 ↑</a></footer>
@@ -85,6 +126,56 @@ const hero=`<section class="hero"><canvas data-art="hero"></canvas><div class="i
 let current=String(stats.through).slice(0,6)
 const ymd=s=>s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6)
 let habit='',chosen=0
+function streak(values){
+ let run=0,best=0
+ for(const value of values){run=value?run+1:0;best=Math.max(run,best)}
+ return best
+}
+const annualView=()=>location.hash==='#growth/year'
+function trackerPage(){
+ const year=annualView()
+ return `<div class="tracker"><div class="periodbar"><h1>习惯打卡</h1>
+ <div class="periods" role="group" aria-label="打卡视图">
+ <a href="#growth" ${year?'':'aria-current="page"'}>月视图</a>
+ <a href="#growth/year" ${year?'aria-current="page"':''}>年视图</a>
+ </div></div>${year?annualCalendar():calendar(true)}</div>`
+}
+function annualCalendar(){
+ const year=Number(current.slice(0,4))
+ const first=Math.floor(stats.from/10000),last=Math.floor(stats.through/10000)
+ const entries=Object.entries(stats.items||{}).map(([name,days])=>[name,new Set(days.filter(d=>Math.floor(d/10000)===year))])
+ const selected=entries.find(([name])=>name===habit)?.[1]
+ const values=[]
+ const months=Array.from({length:12},(_,index)=>{
+  const prefix=year+pad(index+1)
+  const offset=(new Date(year,index,1).getDay()+6)%7
+  let count=0,available=0
+  const cells=Array.from({length:new Date(year,index+1,0).getDate()},(_,i)=>{
+   const date=Number(prefix+pad(i+1))
+   const valid=date>=stats.from&&date<=stats.through
+   const n=selected?Number(selected.has(date)):stats.days[date]||0
+   if(valid){available++;values.push(n);if(n)count++}
+   const label=!valid?'未同步':!n?'无记录':selected?esc(habit)+' 已达标':n+' 项达标'
+   return `<i class="${valid?'level'+(selected&&n?4:Math.min(n,4)):'pending'}" title="${index+1} 月 ${i+1} 日 · ${label}"></i>`
+  }).join('')
+  const caption=available?count+' 天':'未同步'
+  return `<button class="minimonth" data-month="${prefix}" aria-label="${index+1} 月 · ${caption}" ${available?'':'disabled'}>
+    <span><b>${index+1} 月</b><small>${caption}</small></span>
+    <span class="minigrid">${'<i></i>'.repeat(offset)}${cells}</span></button>`
+ }).join('')
+ const days=values.filter(Boolean).length
+ const total=values.reduce((a,b)=>a+b,0)
+ const filters=[['',days],...entries.map(([name,set])=>[name,set.size])]
+ const monthsWithHits=new Set([...(selected||[])].map(date=>Math.floor(date/100))).size
+ const metrics=[[days,'打卡天数'],selected?[monthsWithHits,'有记录的月份数']:[total,'达标次数'],[streak(values),'最长连续天数']]
+ return `<section class="annual">
+ <div class="heading"><h2>${year} 年</h2><div><button data-year="-1" aria-label="上一年" ${year<=first?'disabled':''}>‹</button><button data-year="1" aria-label="下一年" ${year>=last?'disabled':''}>›</button></div></div>
+ <div class="filters">${filters.map(([name,n])=>`<button data-habit="${esc(name)}" aria-pressed="${name===habit}">${esc(name)||'全部习惯'} <span>${n} 天</span></button>`).join('')}</div>
+ <div class="stats">${metrics.map(([n,t])=>`<div><strong>${n}</strong>${t}</div>`).join('')}</div>
+ <div class="yearnote"><small>选择月份查看每日记录</small><div class="legend">无记录 <i class="level0"></i>${selected?'':'<i class="level1"></i><i class="level2"></i><i class="level3"></i>'}<i class="level4"></i> ${selected?'达标':'4 项及以上'}　<i class="pending"></i> 未同步</div></div>
+ <div class="yeargrid">${months}</div>
+ <output>截至 ${ymd(String(stats.through))} · 北京时间</output></section>`
+}
 function weekly(nums,offset){
  const groups=[]
  for(let start=0;start<nums.length;){
@@ -105,27 +196,27 @@ function calendar(full){
  const has=(name,key)=>stats.items[name].includes(+key)
  const labels=k=>names.filter(name=>has(name,k))
  const nums=stamps.map(k=>habit?Number(has(habit,k)):stats.days[k]||0)
- const streak=a=>{let run=0,best=0;for(let n of a){run=n?run+1:0;best=Math.max(run,best)}return best}
  const day=chosen||nums.findLastIndex(Boolean)+1||nums.length
  const key=stamps[day-1],hits=labels(key),rest=(stats.days[key]||0)-hits.length
  const cards=names.map(name=>{
  const series=stamps.map(k=>has(name,k)),n=series.filter(Boolean).length
  return {n,html:`<button type="button" data-habit="${esc(name)}" class="habit" style="--tone:${color(name)}" aria-pressed="${habit===name}"><span><b>${esc(name)}</b><b>${n} 天</b></span><span class="trail">${series.map((v,i)=>`<i title="${i+1} 日" class="${v?'hit':''}"></i>`).join('')}</span><small>最长连续 ${streak(series)} 天</small></button>`}
  }).sort((a,b)=>b.n-a.n)
- const dayButtons=nums.map((n,i)=>`<button data-day="${i+1}" class="${day===i+1?'selected ':''}level${habit&&n?4:Math.min(n,4)}" title="${m} 月 ${i+1} 日 · ${habit?esc(habit):'达标'} ${n} 项" aria-pressed="${day===i+1}">${i+1}</button>`).join('')
- const head=habit?esc(habit):'习惯打卡'
+ const dayButtons=nums.map((n,i)=>+stamps[i]<stats.from?`<button class="pending" disabled title="未同步">${i+1}</button>`:`<button data-day="${i+1}" class="${day===i+1?'selected ':''}level${habit&&n?4:Math.min(n,4)}" title="${m} 月 ${i+1} 日 · ${habit?esc(habit):'达标'} ${n} 项" aria-pressed="${day===i+1}">${i+1}</button>`).join('')
+ const pending=Array.from({length:new Date(y,m,0).getDate()-stamps.length},(_,i)=>`<button class="pending" disabled title="未同步">${i+1+stamps.length}</button>`).join('')
+ const head=habit?esc(habit):full?'全部习惯':'习惯打卡'
  const summary=habit?[[nums.filter(Boolean).length,'达标天数'],[streak(nums),'最长连续天数'],[nums.findLastIndex(Boolean)+1||'—','最近达标日']]:[[nums.filter(Boolean).length,'打卡天数'],[nums.reduce((s,n)=>s+n,0),'达标次数'],[streak(nums),'最长连续天数']]
- return `<div class="tracker ${full?'expanded':''}"><section class="calendar"><div class="heading"><h2>${head}</h2>${habit?'<button data-habit="" class="reset">全部习惯 ×</button>':full?'<small>滴答清单</small>':'<a href="#growth">查看详情 ↗</a>'}</div>
+ return `<div class="${full?'expanded':'tracker'}"><section class="calendar"><div class="heading"><h2>${head}</h2>${habit?'<button data-habit="" class="reset">全部习惯 ×</button>':full?'<small>滴答清单</small>':'<a href="#growth">查看详情 ↗</a>'}</div>
  <div class="stats">${summary.map(([n,t])=>`<div><strong>${n}</strong>${t}</div>`).join('')}</div>
  <div class="heading"><b>${y} 年 ${m} 月</b><div><button aria-label="上个月" data-step="-1" ${current<=String(stats.from).slice(0,6)?'disabled':''}>‹</button><button aria-label="下个月" data-step="1" ${current>=String(stats.through).slice(0,6)?'disabled':''}>›</button></div></div>
- <div class="grid">${[...'一二三四五六日'].map(d=>'<i>'+d+'</i>').join('')}${'<i></i>'.repeat(offset)}${dayButtons}</div>
+ <div class="grid">${[...'一二三四五六日'].map(d=>'<i>'+d+'</i>').join('')}${'<i></i>'.repeat(offset)}${dayButtons}${pending}</div>
  <div class="legend">${habit?'未达标 <i class="level0"></i><i class="level4"></i> 达标':'少 <i class="level0"></i><i class="level1"></i><i class="level2"></i><i class="level3"></i><i class="level4"></i> 多'}</div>
  <div class="daybox" aria-live="polite"><b>${m} 月 ${day} 日 · 当天全部</b><div>${hits.map(name=>`<span style="--tone:${color(name)}">✓ ${esc(name)}</span>`).join('')}${rest>0?'<span>'+(names.length?'其他 ':'达标 ')+rest+' 项</span>':''}${!stats.days[key]?'<small>当天没有达标记录</small>':''}</div></div>
  <output>截至 ${ymd(String(stats.through))} · 北京时间</output></section>
  ${full&&cards.length?`<section class="breakdown"><h2>本月习惯</h2><p>选择一项，在日历中查看达标日期。</p>${cards.map(c=>c.html).join('')}</section>`:full?weekly(nums,offset):''}</div>`
 }
 function refreshTracker(){
- if($('.tracker'))$('.tracker').outerHTML=calendar(location.hash==='#growth')
+ if($('.tracker'))$('.tracker').outerHTML=location.hash.startsWith('#growth')?trackerPage():calendar(false)
 }
 function archive(filter){
  const categories=[...new Set(posts.map(p=>p.category||'未分类'))]
@@ -154,7 +245,7 @@ function draw(){
  $('nav').classList.remove('open')
  $('nav').innerHTML=Object.entries(pages).map(([k,t])=>`<a href="#${k}" class="${k===tab?'active':''}">${t}</a>`).join('')
  document.title=(p?.label||pages[tab])+' · 李斌的生活手记'
- if(tab!=='growth')habit=''
+ if(tab!=='growth'){habit='';chosen=0}
  let h
  if(p)h=article(p)
  else if(tab==='home')h=hero+`<div class="split"><section><div class="heading"><h2>最近日记</h2><a href="#diary">全部 ${diaries.length} 篇 →</a></div>${list(diaries.slice(0,6))}</section><aside>${calendar(false)}</aside></div>`
@@ -164,7 +255,7 @@ function draw(){
   const page=standalone.find(item=>item.path===(qr?'/do-not-stop/':'/about/'))
   h='<article>'+(qr?'<a href="#about">← 关于我</a><h1>Do not stop</h1>':'<h1>关于我</h1><p>你好，我是李斌。喜欢旅行、阅读和创造的程序员。</p><p>在这里，我把日常见闻和当时的想法留在它们发生的那一天。日记沿用旧博客的发布时间，打卡日历则记录最近的生活节奏。</p><a href="#do-not-stop">Do not stop ↗</a><h2>历史简历 · '+esc(page.title)+'</h2>')+'<div class="body">'+page.body+'</div></article>'
  }
- else if(tab==='growth')h=calendar(true)
+ else if(tab==='growth')h=trackerPage()
  else if(tab==='archive')h=archive(decodeURIComponent(location.hash.slice('#archive/'.length)))
  else h=`<div class="heading"><h1>日记</h1><select aria-label="按月份筛选"><option value="">全部月份</option>${diaryMonths.map(t=>'<option value="'+t+'" '+(filter===t?'selected':'')+'>'+fmt(t)+'</option>').join('')}</select></div>${list(diaries.filter(p=>!filter||month(p)===filter))}`
  $('main').className=tab==='home'?'wrap':'wrap inner'
@@ -183,6 +274,12 @@ document.addEventListener('click',e=>{
  let data=el.dataset
  if(data.anchor){e.preventDefault();document.getElementById(decodeURIComponent(data.anchor))?.scrollIntoView();return}
  if('random' in data)location.hash='post/'+posts[Math.floor(Math.random()*posts.length)].id
+ if(data.month){current=data.month;chosen=0;location.hash='growth';return}
+ if(data.year){
+  const next=Number(current)+Number(data.year)*100
+  current=String(Math.max(Math.floor(stats.from/100),Math.min(Math.floor(stats.through/100),next)))
+  chosen=0;refreshTracker()
+ }
  if(data.step){let d=new Date(+current.slice(0,4),+current.slice(4)-1+Number(data.step),1);current=d.getFullYear()+pad(d.getMonth()+1);chosen=0;refreshTracker()}
  if(data.day){chosen=+data.day;refreshTracker()}
  if('habit' in data){habit=habit===data.habit?'':data.habit;chosen=0;refreshTracker()}
@@ -200,7 +297,7 @@ const checkinsURL=location.hostname==='libinyl.github.io'?'https://119.28.43.230
 if(location.protocol.startsWith('http'))fetch(checkinsURL,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(f=>{
  if(f.through>=stats.through&&f.days&&f.from===stats.from){
  if(current===String(stats.through).slice(0,6))current=String(f.through).slice(0,6)
- Object.assign(stats,f);if(!stats.items?.[habit])habit='';if(!chosen)refreshTracker()
+ Object.assign(stats,f);if(!stats.items?.[habit])habit='';refreshTracker()
  }
 }).catch(()=>{})
 </script></body></html>
