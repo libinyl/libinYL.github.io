@@ -1,0 +1,56 @@
+name: Sync published journal
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: journal-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: journal-pages
+      - name: Fetch public site and verify images
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 45 --retry 2 https://119.28.43.230/ -o "$RUNNER_TEMP/new.html"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          from concurrent.futures import ThreadPoolExecutor
+          path = pathlib.Path(os.environ['RUNNER_TEMP'])/'new.html'
+          html = path.read_text()
+          assert 'https://119.28.43.230/checkins.json' in html
+          data = json.loads(html.split('<script id="data" type="application/json">')[1].split('</script>')[0])
+          assert data['posts'] and 'items' not in data['stats']
+          def sync(name):
+              f = pathlib.Path('images') / name
+              if not f.exists():
+                  subprocess.run(['curl','-fsS','--max-time','120','--retry','2','https://119.28.43.230/images/'+name,'-o',str(f)],check=True)
+              assert hashlib.sha256(f.read_bytes()).hexdigest() == f.stem
+          names=set(re.findall(r'\./images/([a-f0-9]{64}\.(?:png|jpg|gif|bmp|webp))',html))
+          assert names
+          with ThreadPoolExecutor(4) as pool:
+              list(pool.map(sync,names))
+          pathlib.Path('index.html').write_bytes(path.read_bytes())
+          PY
+      - name: Publish changes to Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add index.html images/
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Sync journal assets"
+            git push origin HEAD:journal-pages
+          fi
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status=="built" or .status=="building" or .status=="queued") | .commit')
+          if [[ "$latest" != "$(git rev-parse HEAD)" || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
