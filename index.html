@@ -295,7 +295,7 @@ $('#search').onclick=()=>{input.value='';input.oninput();$('dialog').showModal()
 draw()
 const checkinsURL=location.hostname==='libinyl.github.io'?'https://119.28.43.230/checkins.json':'/checkins.json'
 if(location.protocol.startsWith('http'))fetch(checkinsURL,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(f=>{
- if(f.through>=stats.through&&f.days&&f.from===stats.from){
+ if(f.through>=stats.through&&f.days&&Number.isInteger(f.from)&&f.from<=stats.from){
  if(current===String(stats.through).slice(0,6))current=String(f.through).slice(0,6)
  Object.assign(stats,f);if(!stats.items?.[habit])habit='';refreshTracker()
  }
